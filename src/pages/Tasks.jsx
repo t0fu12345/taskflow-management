@@ -60,42 +60,76 @@ export default function Tasks() {
   }
 
   return (
-    <div style={{ maxWidth: 900, margin: "0 auto" }}>
-      <h2>Quản lý công việc</h2>
+    <div>
+      <h1 className="editorial-title">Quản lý công việc</h1>
+      <p className="editorial-subtitle">Tổ chức và theo dõi các mục tiêu hàng ngày của bạn với giao diện tối giản.</p>
 
-      <form onSubmit={handleAddOrUpdate} style={{ background: "#fff", padding: 16, borderRadius: 6, boxShadow: "0 1px 3px rgba(0,0,0,0.08)", marginBottom: 20 }}>
-        <div style={{ display: "flex", gap: 12 }}>
-          <div style={{ flex: 1 }}>
-            <label style={{ display: "block", marginBottom: 6 }}>Tiêu đề</label>
-            <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Nhập tiêu đề công việc" style={{ width: "100%", padding: 8, borderRadius: 4, border: "1px solid #ddd" }} />
+      <form onSubmit={handleAddOrUpdate} className="task-form-card">
+        <div className="form-row">
+          <div className="form-field">
+            <label className="form-label">Tiêu đề</label>
+            <input 
+              value={title} 
+              onChange={(e) => setTitle(e.target.value)} 
+              placeholder="Nhập tiêu đề công việc..." 
+              className="form-input" 
+            />
           </div>
-          <div style={{ flex: 2 }}>
-            <label style={{ display: "block", marginBottom: 6 }}>Mô tả</label>
-            <input value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Mô tả ngắn (tùy chọn)" style={{ width: "100%", padding: 8, borderRadius: 4, border: "1px solid #ddd" }} />
+          <div className="form-field">
+            <label className="form-label">Mô tả</label>
+            <input 
+              value={description} 
+              onChange={(e) => setDescription(e.target.value)} 
+              placeholder="Mô tả chi tiết (tùy chọn)..." 
+              className="form-input" 
+            />
           </div>
         </div>
 
-        <div style={{ marginTop: 12, display: "flex", gap: 8 }}>
-          <button type="submit" style={{ padding: "8px 14px", background: "#6f42c1", color: "#fff", border: "none", borderRadius: 4, cursor: "pointer" }}>{editingId ? "Lưu" : "Thêm công việc"}</button>
-          <button type="button" onClick={resetForm} style={{ padding: "8px 14px", background: "#e9ecef", border: "none", borderRadius: 4, cursor: "pointer" }}>Hủy</button>
+        <div className="btn-group">
+          <button type="submit" className="btn btn-primary">
+            {editingId ? "Lưu thay đổi" : "Thêm công việc"}
+          </button>
+          <button type="button" onClick={resetForm} className="btn btn-secondary">
+            Hủy
+          </button>
         </div>
       </form>
 
       <div>
-        <h3 style={{ marginBottom: 8 }}>Danh sách công việc ({tasks.length})</h3>
+        <div className="tasks-section-header">
+          <h3 className="tasks-section-title">Danh sách công việc</h3>
+          <span className="tasks-count-badge">{tasks.length}</span>
+        </div>
+        
         {tasks.length === 0 ? (
-          <div style={{ padding: 20, background: "#fff", borderRadius: 6, color: "#666" }}>Chưa có công việc nào. Thêm công việc mới ở trên.</div>
+          <div className="empty-state">
+            <span className="empty-state-icon">✦</span>
+            <div>Chưa có công việc nào được tạo. Thêm công việc mới ở trên để bắt đầu.</div>
+          </div>
         ) : (
-          <ul style={{ listStyle: "none", padding: 0, display: "grid", gap: 12 }}>
+          <ul className="task-list">
             {tasks.map((task) => (
-              <li key={task.id} style={{ background: "#fff", padding: 12, borderRadius: 6, display: "flex", justifyContent: "space-between", alignItems: "center", boxShadow: "0 1px 2px rgba(0,0,0,0.04)" }}>
-                <div>
-                  <div style={{ fontWeight: 600 }}>{task.title}</div>
-                  {task.description && <div style={{ color: "#555", marginTop: 6 }}>{task.description}</div>}
+              <li key={task.id} className="task-item">
+                <div className="task-content">
+                  <h4 className="task-title">{task.title}</h4>
+                  {task.description && <p className="task-desc">{task.description}</p>}
                 </div>
-                <div style={{ display: "flex", gap: 8 }}>
-                  <button onClick={() => handleEdit(task)} style={{ padding: "6px 10px", background: "#ffc107", border: "none", borderRadius: 4, cursor: "pointer" }}>Edit</button>
-                  <button onClick={() => handleDelete(task.id)} style={{ padding: "6px 10px", background: "#dc3545", color: "#fff", border: "none", borderRadius: 4, cursor: "pointer" }}>Delete</button>
+                <div className="task-actions">
+                  <button 
+                    onClick={() => handleEdit(task)} 
+                    className="btn btn-warning"
+                    style={{ padding: "8px 14px", fontSize: "14px" }}
+                  >
+                    Sửa
+                  </button>
+                  <button 
+                    onClick={() => handleDelete(task.id)} 
+                    className="btn btn-danger"
+                    style={{ padding: "8px 14px", fontSize: "14px" }}
+                  >
+                    Xóa
+                  </button>
                 </div>
               </li>
             ))}
