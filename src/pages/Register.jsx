@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 
 export default function Register({ onNavigateToLogin }) {
   const [username, setUsername] = useState("");
@@ -18,6 +18,9 @@ export default function Register({ onNavigateToLogin }) {
     }
     setError("");
     alert("Đăng ký tài khoản thành công!");
+    if (onNavigateToLogin) {
+      onNavigateToLogin();
+    }
   };
 
   return (

@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+import { useState } from "react";
 
-export default function Login({ onNavigateToRegister }) {
+export default function Login({ onNavigateToRegister, onLoginSuccess }) {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -13,6 +13,9 @@ export default function Login({ onNavigateToRegister }) {
     }
     setError("");
     alert("Đăng nhập thành công với tài khoản: " + username);
+    if (onLoginSuccess) {
+      onLoginSuccess();
+    }
   };
 
   return (
